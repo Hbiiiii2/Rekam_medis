@@ -10,6 +10,23 @@ use Filament\Widgets\TableWidget as BaseWidget;
 
 class PemeriksaanTerakhir extends BaseWidget
 {
+    // --- TAMBAHAN STYLING ---
+
+    // Atur agar widget ini tampil setelah StatsOverview
+    protected static ?int $sort = 2; 
+    
+    // Atur agar widget mengambil lebar penuh (jika perlu)
+    protected int | string | array $columnSpan = 'full'; 
+
+    // Tambahkan Ikon pada Header Widget
+    protected static ?string $icon = 'heroicon-m-clipboard-document-list';
+
+    // Tambahkan Warna pada Header Widget (cth: 'info', 'success', 'warning', 'danger', 'primary')
+    protected static string $color = 'info';
+
+    // --- AKHIR TAMBAHAN STYLING ---
+
+
     public function table(Table $table): Table
     {
         return $table
@@ -17,6 +34,8 @@ class PemeriksaanTerakhir extends BaseWidget
                 Pemeriksaan::query()
                     ->with(['pasien', 'dokter', 'sakit', 'resepobat.obat'])
                     ->orderBy('tgl_pemeriksaan', 'desc')
+                    // Batasi hanya 5 data terbaru yang tampil di dashboard
+                    ->limit(5) 
             )
             ->columns([
                 TextColumn::make('no_rm')
@@ -24,7 +43,7 @@ class PemeriksaanTerakhir extends BaseWidget
 
                 TextColumn::make('tgl_pemeriksaan')
                     ->label('Tgl Periksa')
-                    ->date(), // Otomatis format tanggal
+                    ->date(), 
 
                 TextColumn::make('pasien.nama_pasien')
                     ->label('Nama Pasien')
@@ -32,16 +51,13 @@ class PemeriksaanTerakhir extends BaseWidget
 
                 TextColumn::make('dokter.nama_dokter')
                     ->label('Dokter'),
-                TextColumn::make('dokter.kode_dokter')
-                    ->label('Kode Dokter'),
+                
+                // (Kolom lain saya sembunyikan agar ringkas, tapi biarkan saja di kodemu)
+                // ... (kolom kode_dokter, kode_sakit, dll) ...
 
-                TextColumn::make('sakit.kode_sakit')
-                    ->label('Kode Penyakit'),
                 TextColumn::make('sakit.deskripsi_sakit')
                     ->label('Nama Penyakit'),
 
-                // Pemeriksaan tidak punya relasi langsung ke Obat.
-                // Tampilkan gabungan nama obat + dosis dari relasi resepobat -> obat
                 TextColumn::make('resepobat')
                     ->label('Obat & Dosis')
                     ->formatStateUsing(function ($record) {

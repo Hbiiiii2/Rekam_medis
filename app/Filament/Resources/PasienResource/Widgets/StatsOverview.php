@@ -22,7 +22,7 @@ class StatsOverview extends BaseWidget
             // Kotak 2: Total Dokter
             Stat::make('Total Dokter', Dokter::count())
                 ->description('Jumlah semua dokter')
-                ->descriptionIcon('heroicon-m-user-circle')
+                ->descriptionIcon('heroicon-m-briefcase')
                 ->color('info'),
             
             // Kotak 3: Total Obat

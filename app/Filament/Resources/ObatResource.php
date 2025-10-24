@@ -6,6 +6,7 @@ use App\Filament\Resources\ObatResource\Pages;
 use App\Filament\Resources\ObatResource\RelationManagers;
 use App\Models\Obat;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -28,8 +29,13 @@ class ObatResource extends Resource
     {
         return $form
             ->schema([
-                TextInput::make('kode_obat')->label('Kode Obat'),
-                TextInput::make('nama_obat')->label('Nama Obat')
+                Section::make('Informasi Obat')
+                ->description('Input obat untuk pemeriksaan ini. ')
+                ->schema([
+                    TextInput::make('kode_obat')->label('Kode Obat')->required(),
+                    TextInput::make('nama_obat')->label('Nama Obat')->required()
+                ])
+
             ]);
     }
 
