@@ -21,6 +21,9 @@ class PemeriksaanResource extends Resource
 {
     protected static ?string $model = Pemeriksaan::class;
 
+    protected static ?string $navigationLabel ='Jadwal Pemeriksaan';
+    protected static ?string $modelLabel ='Jadwal Pemeriksaan';
+
     protected static ?string $navigationIcon = 'heroicon-o-pencil-square';
 
     public static function getEloquentQuery(): Builder
@@ -100,7 +103,9 @@ class PemeriksaanResource extends Resource
                 //
             ])
             ->actions([
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
